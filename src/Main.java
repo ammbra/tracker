@@ -14,13 +14,13 @@ void main(String[] args) {
         var parsedShipment = new Shipment(Carrier.valueOf(args[offset]), args[offset + 1], args[offset + 2]);
         shipments.add(parsedShipment);
     }
-    var service = new DeliveryService(WarehouseCatalog.catalog(),
+    var service = new DispatchService(WarehouseCatalog.catalog(),
                 new CarrierProxy(LocalCarrier::new), LabelFactory.forCarriers(LabelFactory::load));
 
     var time = Instant.parse("2026-12-16T12:00:00Z");
     boolean showTracking = true;
     for (var shipment : shipments) {
-        IO.println(service.dispatch("AMS", time, shipment));
+        IO.println(service.send("AMS", time, shipment));
         if (showTracking) {
             IO.println(service.trackingStatus(shipment));
             IO.println(service.trackingStatus(shipment));
