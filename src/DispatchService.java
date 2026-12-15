@@ -4,12 +4,12 @@ import java.time.ZonedDateTime;
 import java.util.Map;
 import java.util.Objects;
 
-public final class DeliveryService {
+public final class DispatchService {
     private final WarehouseCatalog warehouse;
     private final CarrierService carrier;
     private final Map<Carrier, Label> templates;
 
-    public DeliveryService(WarehouseCatalog warehouse, CarrierService carrier,
+    public DispatchService(WarehouseCatalog warehouse, CarrierService carrier,
                            Map<Carrier, Label> templates) {
         this.warehouse = Objects.requireNonNull(warehouse);
         this.carrier = Objects.requireNonNull(carrier);
@@ -18,7 +18,7 @@ public final class DeliveryService {
 
     public record Delivery(String label, ZonedDateTime localTime, LocalDate estimate) {}
 
-    public Delivery dispatch(String warehouse, Instant time, Shipment shipment) {
+    public Delivery send(String warehouse, Instant time, Shipment shipment) {
         Objects.requireNonNull(warehouse);
         Objects.requireNonNull(time);
         Objects.requireNonNull(shipment);
