@@ -14,11 +14,14 @@ public final class CarrierProxy implements CarrierService {
         this.client = LazyConstant.of(Objects.requireNonNull(openClient));
     }
 
-    private record Estimation(String trackingNumber, LocalDate dispatchDate) {}
+    private record Estimation(String trackingNumber, LocalDate dispatchDate) {
+        private Estimation {
+                Objects.requireNonNull(trackingNumber);
+                Objects.requireNonNull(dispatchDate);
+        }
+    }
 
     public synchronized LocalDate deliveryEstimate(String trackingNumber, LocalDate dispatchDate) {
-        Objects.requireNonNull(trackingNumber);
-        Objects.requireNonNull(dispatchDate);
         var request = new Estimation(trackingNumber, dispatchDate);
         return estimates.computeIfAbsent(request,
                 key -> client.get().deliveryEstimate(key.trackingNumber(), key.dispatchDate()));
